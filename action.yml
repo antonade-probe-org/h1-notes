@@ -1,0 +1,14 @@
+name: Neutral greeter
+description: Neutral test action
+inputs:
+  token:
+    description: any value
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T: ${{ inputs.token }}
+      run: |
+        echo "::notice title=copy::copy=OWNER job=$GITHUB_JOB len=${#T}"
